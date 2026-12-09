@@ -42,14 +42,13 @@ figure(2)
 draw_Mesh(elems,nodos, 'NodeLabel',true,'Type','Q4','Color','b')
 hold off
 
-
 nnod = size(nodos,1); %cant nodos
 ndof = dofselem*nnod; 
 nelem = size(elems,1); %cant elementos
 
 dofs = reshape(1:ndof,dofselem,[])';
 
-%% Calcular direccion z
+% Calcular direccion z
 v3 = direcciones(nodos,elems);
 %% Matriz de rigidez
 
@@ -126,7 +125,7 @@ hold on
 draw_Mesh(elems,nodos_deformada,'Type','Q4','Color','k')
 hold off
 
-%% Valores del benchmark
+% Valores del benchmark
 wB = U(dofs(nnod,3)); %el ultimo nodo en z
 
 %% Tensiones
@@ -152,12 +151,12 @@ dir = div:div:nelem; %son los ultimos elementos de cada fila
 Nx_p = esfuerzos(dir,2); %x' es y en el eje de cordenadas mio
 My_p = esfuerzos(dir,3); %y' es x en el eje de cordenadas mio
 Qy_p = esfuerzos(dir,6);
-% figure(5)
-% plot(Nx_p)
-% figure(6)
-% plot(My_p)
-% figure(7)
-% plot(Qy_p)
+figure(5)
+plot(Nx_p)
+figure(6)
+plot(My_p)
+figure(7)
+plot(Qy_p)
 
 %% Funciones
 

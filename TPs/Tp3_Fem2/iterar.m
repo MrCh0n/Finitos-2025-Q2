@@ -1,5 +1,13 @@
 function [U, P, tiempo, desplazamineto, presion] = iterar(U, P, K, Cg, F, Kp, M, M_monio, dt, freeU, freeP, R_est, nt)
-    flag_relax = true;
+   
+    flag_relax = false;
+    flag_stress_split = false;
+
+    if nt == 4
+        flag_relax = true;
+        flag_stress_split = true;
+    end
+
     omega = 0.8;
 
     Kr = K(freeU,freeU);
@@ -7,7 +15,7 @@ function [U, P, tiempo, desplazamineto, presion] = iterar(U, P, K, Cg, F, Kp, M,
 
     matriz_P = M/dt + Kp;
     
-    if flag_relax
+    if flag_stress_split
         matriz_P = matriz_P +M_monio/dt;
     end
     
@@ -54,7 +62,7 @@ function [U, P, tiempo, desplazamineto, presion] = iterar(U, P, K, Cg, F, Kp, M,
     
             Rp = M/dt*P_old + F*(U-U_old);%"fuerza en P"
             
-            if flag_relax
+            if flag_stress_split
                 Rp = Rp + M_monio/dt*P_iter;
             end
 

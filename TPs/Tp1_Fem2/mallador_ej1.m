@@ -1,17 +1,17 @@
 function [nodos, elems] = mallador_ej1(largo,R,titamax,divY,divTita)
-%mallador de elementos Q4 para un cuadrilatero
-%
-%bordes es una matrix de (4,2) de los nodos limitantes al cuadrilatero
-%
-%divx es la cantidad de elementos en la direccion x
-%divy es la cantidad de elementos en la direccion y
-%
-%poner los nodos en bordes como:
-% 4 - - - 3
-% |       |
-% |       |
-% |       |
-% 1 - - - 2 
+%mallador de elementos Q4 para un cuadrilatero 
+% 
+%bordes es una matrix de (4,2) de los nodos limitantes al cuadrilatero 
+% 
+%divx es la cantidad de elementos en la direccion x 
+%divy es la cantidad de elementos en la direccion y 
+% 
+%poner los nodos en bordes como: 
+% 4 - - - 3 
+% |       | 
+% |       | 
+% |       | 
+% 1 - - - 2
     divY = divY + 1;
     divTita = divTita + 1;
 

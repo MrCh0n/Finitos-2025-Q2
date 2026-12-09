@@ -33,7 +33,7 @@ A = [ones(cant_puntos,1) x1 y1 z1 x1.*y1 x1.*z1 y1.*z1 x1.*z1.*y1];
 
 
 %% Gauss
-[w, puntos, n] = gauss([3,3]);
+[w, puntos, n] = gauss([2,2,2]);
 
 B = zeros(6,3*cant_puntos);
 K = 0;

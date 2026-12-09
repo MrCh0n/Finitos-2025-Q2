@@ -89,8 +89,7 @@ function [Stress,Momentos] = stress_MQ4(Coord, Uel, E,v,t)
     %% Tension
     Stress = zeros(1,5); 
 
-    z = t/2; % calculamos a altura t/2 (deberiamos tmb calcularlo a -t/2)
-    % OOJJJOOOOO
+    z = t/2; % calculamos a altura t/2 
 
     eps_b = B_b*Uel;
     eps_s = B_s*Uel;

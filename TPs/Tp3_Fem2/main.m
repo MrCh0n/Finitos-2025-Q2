@@ -7,8 +7,8 @@ addpath(genpath(pwd+"/General_2D"))
 
 %% Datos
 %Cant de elementos por eje
-divx = 4;
-divy = 20;
+divx = 2;
+divy = 10;
 
 %Geometria
 W = 1;%m
@@ -22,7 +22,7 @@ bordes = [0 0;
 %Tiempo
 %T = 6000;%tiempo de simulacion
 T = 600;
-dt = 0.1;%[s] delta de tiempo
+dt = 50;%[s] delta de tiempo
 nt = ceil(T/dt);%cuantos pasos da el for loop
 
 %Material
@@ -113,14 +113,16 @@ P0=mean(mean(Pinicial));
 % plot(0:1:10,1000*Uy_m,'k*-');
 % xlabel('Altura [m]')
 % ylabel('Desplazamiento en Y [mm]')
+% ylim([-0.1 0.01]);
 % yyaxis right
-% plot(0:1:10, P(12:1:22)/1e3, 'ko--');
+% plot(0:1:10, P(12:1:22)/1e3, 'bo--');
 % ylabel('Presión [kPa]')
+% ylim([22 23])
 % ax = gca;
 % ax.YAxis(1).Color = 'k';
-% ax.YAxis(2).Color = 'k';
+% ax.YAxis(2).Color = 'b';
 % %set(gca, 'XDir', 'reverse')
-% % se podria agregar caso 2
+% % % se podria agregar caso 2
 
 %Condicion de drenado
 matriz_Pr = matriz_P(freeP,freeP);

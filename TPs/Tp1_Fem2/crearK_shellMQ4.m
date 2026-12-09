@@ -261,9 +261,7 @@ for i = 1:n
         Bx = Bs(1,:);
         By = Bs(2,:);
         
-        %dir1 = 1:2:3*cant_puntos;
-        %dir2 = 2:2:3*cant_puntos;
-        %dir3 = 3:2:3*cant_puntos; definidas afuera del loop
+        
         %crear la matrz B_b
         B_s(1,dir1) = -Bx;
         B_s(2,dir1) = -By;
