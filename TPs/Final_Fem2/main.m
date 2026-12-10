@@ -55,6 +55,7 @@ dofs = reshape(1:ndof,dofselem,[])';
 %% Matriz de rigidez
 
 K = zeros(ndof);
+M = zeros(ndof);
 
 % Placa 1: inferior (falta agregar O)
 for i=1:nelem1    
@@ -86,8 +87,8 @@ spy(K)
 
 
 % Placa 2: viscoelastica
-C = zeros(6);
-C(4:6,4:6) = [G2 0 0;
+C2 = zeros(6);
+C2(4:6,4:6) = [G2 0 0;
               0 G2 0;
               0 0 G2];
 
@@ -97,9 +98,11 @@ for i=1:nelem1
     dir = dofs(nodoid,1:3); %solo las traslaciones
     dir = reshape(dir', 1, []); %para que sea un vector leyendo primero columnas
     
-    Kel = crearK_H8(nodos(nodoid,:),C);
+    Kel = crearK_H8(nodos(nodoid,:),C2);
+    Mel = masa_H8(nodos(nodoid,:),rho2,0);
 
     K(dir,dir)=K(dir,dir) + Kel;
+    M(dir,dir)=M(dir,dir) + Mel;
 end
 figure()
 spy(K)
@@ -124,3 +127,4 @@ borde_abajo = borde_1_abajo | borde_2_abajo | borde_3_abajo | borde_4_abajo;
 
 % Simplemente apoyado
 dofs2fix = [dofs(borde_abajo,1:3)];
+
